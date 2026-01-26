@@ -10,13 +10,13 @@ priority: High
 | Category | Technical Detail (Reference Required) | Impact Level |
 |---|---|---|
 | Missing Evaluation & Benchmarking | Models lack standardized evaluation metrics (Accuracy/Precision/Recall/F1, IoU, Dice) and result visualization; propose adding a metrics/ module and benchmark scripts. Ref: Issue #25 | High |
-| Data Loader Robustness | Validation crashes with ZeroDivisionError due to empty loaders; needs dataset size validation and graceful fallback. Ref: Issues #22, #3 | Medium |
+| Data Loader Robustness | Validation crashes with ZeroDivisionError due to empty loaders; needs dataset size validation and graceful fallback. Ref: Issue #22, Issue #3 | Medium |
 | Channel/Shape Mismatch | RuntimeError from broadcasting [1,H,W] vs [3,H,W]; unify channel handling and logits-to-mask conversion. Ref: Issue #23 | High |
 | Thresholding on Tensor Batches | Ambiguous truth-value errors when thresholding multi-channel tensors; ensure per-pixel scalar thresholds after argmax/sigmoid. Ref: Issue #19 | Medium |
 | Multi-class Segmentation Support | Unclear guidance for N-class configs and losses; add examples and config for >1 class, with CE/DiceCE and label mapping. Ref: Issue #10 | High |
 | Degenerate Predictions | Saved predictions all-white and flat loss curves suggest preprocessing/normalization or loss misconfiguration; add sanity checks and gradient clipping. Ref: Issue #15 | Medium |
 | Checkpoint & Paths | FileNotFoundError for saved_model paths; provide default checkpoints directory creation and clearer CLI flags. Ref: Issue #20 | Medium |
-| Preprocessing & Custom Data Docs | Lacking clear steps for own datasets (abdomen, liver, DSB2018) and how to modify code. Provide a data schema and transforms. Ref: Issues #21, #16, #24 | Medium |
+| Preprocessing & Custom Data Docs | Lacking clear steps for own datasets (abdomen, liver, DSB2018) and how to modify code. Provide a data schema and transforms. Ref: Issue #21, Issue #16, Issue #24 | Medium |
 | Metric Implementation Robustness | Hausdorff distance errors from shape mismatch; standardize mask/predict shapes before metrics. Ref: Issue #6 | Medium |
 | Dataset Provenance & Licensing | Dataset source and license for liver images unclear; document dataset links and licensing. Ref: Issue #18 | Medium |
 
