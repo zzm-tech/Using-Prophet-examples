@@ -44,7 +44,7 @@ Actionable migration steps for UNET-ZOO:
 - Metrics: Implement a unified metrics API (IoU, Dice, Precision/Recall/F1, Hausdorff), tested on synthetic tensors to avoid shape pitfalls.
 - CI/CD: Add matrices for torch==2.3+/2.4+, Python 3.8–3.11; include nightly optional job behind allow-failure.
 
-Key question to maintainers: Is there a roadmap to support PyTorch 2.x natively?
+**Is there a roadmap to support PyTorch 2.x natively?**
 
 References and traceability:
 - Issues cited: #25, #22, #3, #23, #19, #10, #15, #20, #21, #16, #24, #6, #18
