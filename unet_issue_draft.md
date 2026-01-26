@@ -8,6 +8,7 @@ type: RFC
 ## 1. Issue Matrix
 
 | Category | Technical Detail | Impact Level |
+| --- | --- | --- |
 | Documentation & Dataset Integration | Multiple users report unclear guidance for custom datasets and multi-class setups (e.g., own data usage and preprocessing for DSB2018; handling three-channel inputs; multi-class segmentation modifications). Referenced issues: #24, #21, #16, #10, #8. | High |
 | Evaluation & Validation Pipeline | Missing standardized evaluation metrics (Accuracy/Precision/Recall/F1) and fragile validation logic leading to errors like ZeroDivisionError when val/train loaders are empty. Referenced issues: #25, #22, #3. | High |
 | Robustness in Shape/Channel Handling | Runtime errors from tensor shape/channel mismatches and ambiguous boolean operations (e.g., broadcast shape [3, H, W] vs [1, H, W], ambiguous truth value for arrays, Hausdorff dimension mismatch). Referenced issues: #23, #19, #6. | Medium |
