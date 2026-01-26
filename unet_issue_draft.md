@@ -7,13 +7,14 @@ type: RFC
 ## 1. Issue Matrix
 
 | Category | Technical Detail | Impact Level |
-| Dataset Preparation & Usage | Documentation and scripts for dataset conversion/preprocessing are insufficient (e.g., DSB2018, custom multi-organ/abdomen datasets), leading to empty dataloaders and unclear steps for training/validation split. | High |
-| Tensor Shape/Channel Handling | Frequent runtime errors from mismatched tensor shapes/channels (e.g., broadcasting [1,H,W] vs [3,H,W], ambiguous truth values on multi-channel predictions), indicating inconsistent assumptions about input/output formats. | High |
-| Metrics & Validation Pipeline | Missing standardized evaluation metrics (Accuracy/Precision/Recall/F1) and fragile validation logic (ZeroDivisionError when no valid samples), limiting model comparison and reproducibility. | Medium |
+| :--- | :--- | :--- |
+| Dataset Integration | High frequency of inquiries regarding custom dataset adaptation (Issues #1, #8, #16, #21) and preprocessing steps. Lack of clear documentation/scripts for data ingestion. | High |
+| Runtime Stability | Recurring unhandled exceptions such as `ZeroDivisionError` (Issues #3, #22), shape mismatches (Issue #23), and `ValueError` in metrics calculation (#6, #19). | High |
+| Model Evaluation | Reports of non-converging loss (#14, #17), blank predictions (#15), and missing standard performance metrics like Precision/Recall/F1 (Issue #25). | Medium |
 
 ## 2. Proposal: PyTorch Modernization
 
-PyTorch 2.x introduces torch.compile for ahead-of-time graph capture and runtime optimizations that often deliver significant speedups with minimal code changes. It enables better fusion of operators, reduces Python overhead, and can improve throughput on both GPUs and CPUs. Upgrading to PyTorch 2.x also brings more consistent autograd behavior, improved performance for convolutional blocks, and better support for modern tooling in the ecosystem.
+PyTorch 2.x introduces significant performance improvements and usability enhancements, primarily through `torch.compile`. This feature allows for JIT compilation of PyTorch models into optimized kernels, potentially offering substantial speedups for U-Net architectures without requiring changes to the model code itself. Adopting PyTorch 2.x would also ensure compatibility with the latest ecosystem tools and optimizations.
 
 **Is there a roadmap to support PyTorch 2.x natively?**
 
