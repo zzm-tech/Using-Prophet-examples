@@ -7,14 +7,13 @@ type: RFC
 ## 1. Issue Matrix
 
 | Category | Technical Detail | Impact Level |
-| --- | --- | --- |
-| Data Pipeline & Documentation | Repeated confusion about dataset preprocessing and configuration (e.g., DSB2018 conversion, using own datasets, multi-class setup), leading to empty dataloaders and ZeroDivisionError in validation (issues #24, #22, #21, #16, #3). | High |
-| Inference/Evaluation Robustness | Shape/channel mismatches during inference and metrics computation (e.g., broadcasting 1 vs 3 channels, ambiguous truth value in thresholding, Hausdorff distance input shape errors), indicating assumptions of single-channel binary masks (issues #23, #19, #6). | High |
-| Metrics Completeness & Training Stability | Lack of integrated evaluation indices (Accuracy/Precision/Recall/F1) and reports of flat IoU/Dice or all-white predictions; default loss/metrics setup may be brittle across datasets and architectures (issues #25, #15, #14). | Medium |
+| Evaluation & Benchmarking | Repository lacks standardized evaluation metrics (e.g., Accuracy, Precision, Recall, F1, IoU, Dice) across models; no consolidated reporting to compare architectures. | High |
+| Data Pipeline Reliability | Frequent input/shape and loader errors (empty dataloaders causing ZeroDivisionError; channel/shape mismatches like [1,400,400] vs [3,400,400]; ambiguous numpy boolean checks; Hausdorff metric dimension mismatch), indicating fragile preprocessing and validation flow. | High |
+| Documentation & Extensibility | Insufficient guidance for multi-class segmentation and custom datasets (preprocessing steps, configuration for multi-channel inputs, adapting losses/heads), leading to repeated support requests and misconfiguration. | Medium |
 
 ## 2. Proposal: PyTorch Modernization
 
-We propose modernizing the training and inference stack to PyTorch 2.x to improve performance, developer ergonomics, and long-term maintainability. PyTorch 2.x introduces torch.compile for ahead-of-time graph capture and optimized execution, often yielding significant speedups with minimal code changes. Additional advantages include improved autocast/mixed precision support, better memory efficiency, and enhanced profiling/debugging utilities. These updates can reduce training time, stabilize performance across architectures, and simplify future contributions.
+Upgrading to PyTorch 2.x can modernize training and inference with compiler-based acceleration via torch.compile, improve autograd and optimization pipelines, and reduce boilerplate with better eager performance while retaining flexibility. This would enable faster experiments, more stable training loops, and easier integration with contemporary tooling (e.g., torchmetrics, AOTAutograd, optimized CUDA kernels).
 
 **Is there a roadmap to support PyTorch 2.x natively?**
 
