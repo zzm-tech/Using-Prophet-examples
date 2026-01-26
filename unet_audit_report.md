@@ -7,6 +7,6 @@
 
 ## The Graveyard of Bugs
 
-- [ ] Critical `TypeError: ('Keyword argument not understood:', 'input')` failure in model initialization due to deprecated Keras 1.x API.
-- [ ] `AttributeError: module 'h5py' has no attribute 'File'` blocking data loading, requiring h5py downgrade or code update.
-- [ ] `InvalidArgumentError: Incompatible shapes` mismatch ([2,256,256,1] vs [0,256,256,1]) occurring during image mask generation validation.
+- [ ] Dependency version conflict causing `AttributeError: module 'h5py' has no attribute 'File'`
+- [ ] Keras API compatibility issue triggering `TypeError: ('Keyword argument not understood:', 'input')`
+- [ ] Data loading mismatch resulting in `InvalidArgumentError: Incompatible shapes`
