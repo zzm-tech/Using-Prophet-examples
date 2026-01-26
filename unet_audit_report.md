@@ -7,6 +7,6 @@
 
 ## The Graveyard of Bugs
 
-- [ ] Dependency version conflict causing `AttributeError: module 'h5py' has no attribute 'File'`
-- [ ] Keras API compatibility issue triggering `TypeError: ('Keyword argument not understood:', 'input')`
-- [ ] Data loading mismatch resulting in `InvalidArgumentError: Incompatible shapes`
+- [ ] Critical Keras API compatibility error triggering `TypeError: ('Keyword argument not understood:', 'input')` when initializing the Model class.
+- [ ] Dependency version conflict causing `AttributeError: module 'h5py' has no attribute 'File'`, likely due to `h5py` 3.x changes.
+- [ ] Data pipeline shape mismatch resulting in `InvalidArgumentError: Incompatible shapes: [2,256,256,1] vs. [0,256,256,1]` during training.
