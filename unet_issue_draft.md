@@ -7,13 +7,14 @@ type: RFC
 ## 1. Issue Matrix
 
 | Category | Technical Detail | Impact Level |
-| Dataset Preparation & Usage | Documentation and scripts for dataset conversion/preprocessing are insufficient (e.g., DSB2018, custom multi-organ/abdomen datasets), leading to empty dataloaders and unclear steps for training/validation split. | High |
-| Tensor Shape/Channel Handling | Frequent runtime errors from mismatched tensor shapes/channels (e.g., broadcasting [1,H,W] vs [3,H,W], ambiguous truth values on multi-channel predictions), indicating inconsistent assumptions about input/output formats. | High |
-| Metrics & Validation Pipeline | Missing standardized evaluation metrics (Accuracy/Precision/Recall/F1) and fragile validation logic (ZeroDivisionError when no valid samples), limiting model comparison and reproducibility. | Medium |
+| --- | --- | --- |
+| Evaluation and Benchmarking | The repository lacks built-in, standardized evaluation metrics across models (e.g., Accuracy, Precision, Recall, F1, IoU, Dice), making it hard to compare architectures and configurations consistently. | High |
+| Data Pipeline and Dataset Support | Guidance for custom datasets and multi-class segmentation is fragmented or missing; frequent reports on preprocessing, channel mismatches (e.g., 1 vs 3 channels), and DSB2018 conversion lead to empty dataloaders and ZeroDivisionError during validation. | High |
+| Error Handling and Training Robustness | Recurring runtime errors (broadcast shape mismatches, Hausdorff distance input shape mismatches, missing saved_model files) and instability symptoms (loss not decreasing, all-white predictions) lack diagnostics and safeguards. | Medium |
 
 ## 2. Proposal: PyTorch Modernization
 
-PyTorch 2.x introduces torch.compile for ahead-of-time graph capture and runtime optimizations that often deliver significant speedups with minimal code changes. It enables better fusion of operators, reduces Python overhead, and can improve throughput on both GPUs and CPUs. Upgrading to PyTorch 2.x also brings more consistent autograd behavior, improved performance for convolutional blocks, and better support for modern tooling in the ecosystem.
+We recommend modernizing the training and inference stack to PyTorch 2.x. PyTorch 2.x introduces torch.compile for ahead-of-time graph capture and optimization, often yielding substantial training and inference speedups with minimal code changes. It streamlines performance tuning, reduces framework overhead, and improves compatibility with modern tooling and dynamic control flows. Migrating core training loops, metrics, and model definitions to be torch.compile-friendly can enable faster experimentation and more reliable deployments.
 
 **Is there a roadmap to support PyTorch 2.x natively?**
 
