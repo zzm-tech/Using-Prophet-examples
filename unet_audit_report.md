@@ -2,11 +2,11 @@
 
 | Component | Percentage |
 | :--- | :--- |
-| Python | 60% |
-| Jupyter Notebook | 40% |
+| Python | 41% |
+| Jupyter Notebook | 59% |
 
 ## The Graveyard of Bugs
 
-- [ ] Critical dependency failure: `AttributeError: module 'h5py' has no attribute 'File'` indicating version mismatch.
-- [ ] Data pipeline crash: `InvalidArgumentError: Incompatible shapes` during image/mask loading.
-- [ ] Keras API deprecation: `TypeError: ('Keyword argument not understood:', 'input')` in model definition.
+- [ ] AttributeError: module 'h5py' has no attribute 'File'
+- [ ] InvalidArgumentError: Incompatible shapes: [2,256,256,1] vs. [0,256,256,1]
+- [ ] TypeError: ('Keyword argument not understood:', 'input')
