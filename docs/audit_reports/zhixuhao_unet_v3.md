@@ -7,7 +7,7 @@ reviewer: Copilot
 
 ## 1. Codebase DNA
 
-| Extension | Count | Ratio |
+| Extension | Count | Percentage |
 | :--- | :---: | :---: |
 | .py | 3 | 60% |
 | .ipynb | 2 | 40% |
