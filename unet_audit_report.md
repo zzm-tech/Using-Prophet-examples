@@ -2,11 +2,11 @@
 
 | Component | Percentage |
 | :--- | :--- |
-| Python | 60% |
-| Jupyter Notebook | 40% |
+| Python | 41% |
+| Jupyter Notebook | 59% |
 
 ## The Graveyard of Bugs
 
-- [ ] Critical dependency failure: `AttributeError: module 'h5py' has no attribute 'File'` indicating version mismatch.
-- [ ] Data pipeline crash: `InvalidArgumentError: Incompatible shapes` during image/mask loading.
-- [ ] Keras API deprecation: `TypeError: ('Keyword argument not understood:', 'input')` in model definition.
+- [ ] Dependency Hell: `AttributeError: module 'h5py' has no attribute 'File'` indicates compatibility issues with modern library versions.
+- [ ] Keras API Legacy: `TypeError: ('Keyword argument not understood:', 'input')` reflects obsolete API calls in model definitions.
+- [ ] Data Dimension Conflicts: `InvalidArgumentError: Incompatible shapes` suggests brittle data loading pipelines that fail on mismatched batch sizes or dimensions.
