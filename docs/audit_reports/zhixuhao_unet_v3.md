@@ -7,10 +7,10 @@ reviewer: Copilot
 
 ## 1. Codebase DNA
 
-| Extension | Count | Ratio |
+| File Suffix | Percentage | Count |
 | :--- | :---: | :---: |
-| .py | 3 | 60% |
-| .ipynb | 2 | 40% |
+| .py | 60% | 3 |
+| .ipynb | 40% | 2 |
 
 ## 2. The Graveyard of Bugs
 
