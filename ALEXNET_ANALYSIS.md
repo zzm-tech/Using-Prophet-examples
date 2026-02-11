@@ -1,8 +1,6 @@
 # Project Summary
 
-该项目是一个基于 TensorFlow 1.x 的 AlexNet 微调实现，核心思想是利用预训练的 BVLC AlexNet 权重（以 .npy 格式提供）在自定义数据集上进行迁移学习。模型结构严格遵循原始 AlexNet：包含 5 个卷积层（其中 conv2、conv4、conv5 采用分组卷积以适配早期两路 GPU 设计），LRN 局部响应归一化，最大池化，以及 3 个全连接层（fc6、fc7、fc8）。代码通过 alexnet.py 构建计算图：输入为 [N, 227, 227, 3] 的 BGR 图像，先经 conv→lrn→pool 堆叠提取特征，随后 flatten 接 fc6/Dropout→fc7/Dropout→fc8 输出未缩放的 logits。微调策略在 finetune.py 中体现：仅训练指定层（默认 ['fc8', 'fc7', 'fc6']）的可训练变量，其他层从预训练权重加载且设置 trainable=False。优化器使用梯度下降（SGD），损失为 softmax 交叉熵，并带有 TensorBoard 直方图与标量摘要。权重加载机制通过 AlexNet.load_initial_weights(sess) 完成，直接从 bvlc_alexnet.npy 读入一个字典（np.load(...).item()），遍历各层名，在对应 variable_scope 下将名为 'weights' 和 'biases' 的变量赋值；其中 .npy 内每个层保存为列表，代码依据数组维度区分权重（多维）与偏置（一维）。数据输入管线使用 tf.contrib.data.Dataset 与可重初始化迭代器，训练与验证分别初始化不同数据集；图像预处理包含 resize 到 227×227、按 ImageNet 均值中心化、RGB→BGR 通道翻转。整体架构清晰、可复用，适用于小样本分类的迁移学习场景；通过选择性解冻高层，全网络特征保持稳健，收敛更快且过拟合风险较低。在训练循环中，按 epoch 迭代，定期写入 summary，按验证集评估准确率并保存 checkpoint。该实现强调轻量与可读性，利于教学与快速实验。
-
-字数统计约 420+。
+该项目是一个基于 TensorFlow 1.x 的 AlexNet 微调实现，核心思想是利用预训练的 BVLC AlexNet 权重（以 .npy 格式提供）在自定义数据集上进行迁移学习。模型结构严格遵循原始 AlexNet：包含 5 个卷积层（其中 conv2、conv4、conv5 采用分组卷积以适配早期两路 GPU 设计），LRN 局部响应归一化，最大池化，以及 3 个全连接层（fc6、fc7、fc8）。代码通过 alexnet.py 构建计算图：输入为 [N, 227, 227, 3] 的 BGR 图像，先经 conv→lrn→pool 堆叠提取特征，随后 flatten 接 fc6/Dropout→fc7/Dropout→fc8 输出未缩放的 logits。微调策略在 finetune.py 中体现：仅训练指定层（默认 ['fc8', 'fc7', 'fc6']）的可训练变量，其他层虽然变量本身是可训练的，但通过 var_list 过滤不会被优化器更新（不参与微调）；优化器使用梯度下降（SGD），损失为 softmax 交叉熵，并带有 TensorBoard 直方图与标量摘要。权重加载机制通过 AlexNet.load_initial_weights(sess) 完成，直接从 bvlc_alexnet.npy 读入一个字典（np.load(...).item()），遍历各层名，在对应 variable_scope 下将名为 'weights' 和 'biases' 的变量赋值；其中 .npy 内每个层保存为列表，代码依据数组维度区分权重（多维）与偏置（一维）。数据输入管线使用 tf.contrib.data.Dataset 与可重初始化迭代器，训练与验证分别初始化不同数据集；图像预处理包含 resize 到 227×227、按 ImageNet 均值中心化、RGB→BGR 通道翻转。整体架构清晰、可复用，适用于小样本分类的迁移学习场景；通过选择性解冻高层，全网络特征保持稳健，收敛更快且过拟合风险较低。在训练循环中，按 epoch 迭代，定期写入 summary，按验证集评估准确率并保存 checkpoint。该实现强调轻量与可读性，利于教学与快速实验。
 
 ---
 
